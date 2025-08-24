@@ -139,7 +139,7 @@ func (w Walking) Calories() float64 {
 	speed := w.meanSpeed()
 	height := w.Height / CmInM
 	hours := w.Duration.Hours()
-	speedMsec := speed / KmHInMsec
+	speedMsec := speed * KmHInMsec
 	calories := (CaloriesWeightMultiplier*weight + (speedMsec*speedMsec/height)*CaloriesSpeedHeightMultiplier*weight) * hours * MinInHours
 	return calories
 }
